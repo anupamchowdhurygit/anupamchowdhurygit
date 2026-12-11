@@ -1,0 +1,63 @@
+search_criteria:
+  locations: ["Dubai", "United Arab Emirates", "UAE", "Remote"]
+  target_titles:
+    - "Principal"
+    - "Staff"
+    - "Architect"
+    - "Engineering Manager"
+    - "Head of AI"
+    - "Lead"
+  min_match_score: 75
+
+ats_boards:
+  greenhouse:
+    - name: "Tabby"
+      slug: "tabby"
+    - name: "Careem"
+      slug: "careem"
+    - name: "DataRobot"
+      slug: "datarobot"
+    - name: "Capital.com"
+      slug: "capitalcom"
+  lever:
+    - name: "Property Finder"
+      slug: "propertyfinder"
+  workday:
+    - name: "Salesforce"
+      base_url: "https://salesforce.wd12.myworkdayjobs.com"
+      tenant: "salesforce"
+      site: "External_Career_Site"
+    - name: "Emirates NBD"
+      base_url: "https://emiratesnbd.wd3.myworkdayjobs.com"
+      tenant: "emiratesnbd"
+      site: "ENBD_Careers"
+    - name: "Mashreq"
+      base_url: "https://mashreq.wd3.myworkdayjobs.com"
+      tenant: "mashreq"
+      site: "Mashreq_Careers"
+
+custom_portals:
+  - name: "G42 / Core42"
+    url: "https://g42.ai/careers"
+  - name: "Talabat"
+    url: "https://careers.deliveryhero.com"
+  - name: "Noon"
+    url: "https://noon.com"
+
+email_alerts:
+  enabled: false
+  imap_server: "imap.gmail.com"
+  email_address: "anupamchowdhury90@gmail.com"
+  app_password: "YOUR_GMAIL_APP_PASSWORD"
+  gmail_label: "Dubai-Job-Alerts"
+
+gemini:
+  # Free tier API key from https://aistudio.google.com/apikey
+  # Set GEMINI_API_KEY in environment or paste below
+  api_key: ""
+  model: "gemini-2.5-flash"
+
+templates:
+  resume_template: "templates/resume_template.docx"
+  cover_letter_template: "templates/cover_letter_template.docx"
+  output_dir: "output"

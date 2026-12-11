@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+jobs.db
+scan.log
+.env
+output/*
+!output/.gitkeep
