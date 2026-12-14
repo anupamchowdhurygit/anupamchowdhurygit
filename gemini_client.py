@@ -5,7 +5,10 @@ import time
 import urllib.parse
 from google import genai
 from google.genai import types
+from dotenv import load_dotenv
 import yaml
+
+load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
 with open("config.yaml", "r", encoding="utf-8") as f:
     CONFIG = yaml.safe_load(f)
@@ -48,9 +51,9 @@ Job Title: {title}
 Job Description:
 {description[:6000]}
 """
+    model_name = CONFIG.get("gemini", {}).get("model", "gemini-3.5-flash-lite")
     try:
         client = get_client()
-        model_name = CONFIG.get("gemini", {}).get("model", "gemini-2.5-flash")
         response = client.models.generate_content(
             model=model_name,
             contents=prompt,
@@ -64,7 +67,13 @@ Job Description:
         data = json.loads(response.text)
         return int(data.get("score", 0)), data.get("reason", "")
     except Exception as e:
-        return 0, f"Gemini scoring error: {e}"
+        message = str(e)
+        api_key = os.environ.get("GEMINI_API_KEY") or CONFIG.get("gemini", {}).get("api_key", "")
+        if api_key:
+            message = message.replace(api_key, "[REDACTED]")
+        error = f"{type(e).__name__}: {message}"
+        print(f"Gemini scoring error ({model_name}): {error}")
+        return 0, f"Gemini scoring error: {error}"
 
 
 def tailor_documents_with_gemini(company: str, title: str, location: str, description: str) -> dict:
@@ -88,7 +97,7 @@ Job Description:
 {description[:8000]}
 """
     client = get_client()
-    model_name = CONFIG.get("gemini", {}).get("model", "gemini-2.5-flash")
+    model_name = CONFIG.get("gemini", {}).get("model", "gemini-3.5-flash-lite")
     response = client.models.generate_content(
         model=model_name,
         contents=prompt,

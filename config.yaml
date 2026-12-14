@@ -11,14 +11,8 @@ search_criteria:
 
 ats_boards:
   greenhouse:
-    - name: "Tabby"
-      slug: "tabby"
     - name: "Careem"
       slug: "careem"
-    - name: "DataRobot"
-      slug: "datarobot"
-    - name: "Capital.com"
-      slug: "capitalcom"
   lever:
     - name: "Property Finder"
       slug: "propertyfinder"
@@ -43,19 +37,24 @@ custom_portals:
     url: "https://careers.deliveryhero.com"
   - name: "Noon"
     url: "https://noon.com"
+  - name: "Tabby"
+    url: "https://tabby.ai/en-AE/careers"
+  - name: "DataRobot"
+    url: "https://www.datarobot.com/careers/open-positions/"
+  - name: "Capital.com"
+    url: "https://careers.capital.com/"
 
 email_alerts:
   enabled: false
   imap_server: "imap.gmail.com"
   email_address: "anupamchowdhury90@gmail.com"
-  app_password: "YOUR_GMAIL_APP_PASSWORD"
   gmail_label: "Dubai-Job-Alerts"
 
 gemini:
   # Free tier API key from https://aistudio.google.com/apikey
   # Set GEMINI_API_KEY in environment or paste below
   api_key: ""
-  model: "gemini-2.5-flash"
+  model: "gemini-3.5-flash-lite"
 
 templates:
   resume_template: "templates/resume_template.docx"
